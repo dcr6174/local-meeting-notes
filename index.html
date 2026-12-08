@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Meeting Notes: transcripts and action items on your device</title>
+<meta name="description" content="Record or drop a meeting recording and get a transcript, summary, decisions and action items. Speech recognition and note-taking run in your browser; audio is never uploaded.">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5f55'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Local Meeting Notes, home">
+    <span class="logo" aria-hidden="true"></span>
+    <span>Local Meeting Notes</span>
+  </a>
+  <a class="badge" href="#privacy"><span class="dot" aria-hidden="true"></span>Runs on your device</a>
+</header>
+<div class="shell">
+  <details class="sessions" id="sessions">
+    <summary>Your meetings <span class="count" id="session-count"></span></summary>
+    <div class="sessions-body">
+      <button class="btn ghost full" id="new-session" type="button">+ New meeting</button>
+      <ul id="session-list" class="session-list" aria-label="Saved meetings"></ul>
+      <p class="tiny muted">Saved in this browser only (IndexedDB).</p>
+    </div>
+  </details>
+  <main id="main" tabindex="-1"></main>
+</div>
+<footer class="foot" id="privacy">
+  <h2>Privacy</h2>
+  <p>Your audio, transcripts and notes stay in this browser. Speech recognition runs locally with Whisper (WebGPU when available, otherwise WebAssembly), and the summary, decisions and action items are found by plain TypeScript rules on your device, without any AI service.</p>
+  <p>The only network request is the <strong>one-time download of the speech model from Hugging Face</strong> when you first transcribe. The browser caches it. No accounts, analytics, cookies or web fonts. Saved meetings live in IndexedDB and can be deleted at any time.</p>
+  <p class="tiny muted">Open source under the MIT licence. <a href="https://github.com/dcr6174/local-meeting-notes">Source on GitHub</a>.</p>
+</footer>
+<div class="sr-only" aria-live="polite" id="live"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

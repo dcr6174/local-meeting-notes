@@ -1,0 +1,23 @@
+{
+  "name": "local-meeting-notes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Record or drop a meeting recording and get a transcript, summary, decisions and action items. Whisper and the notes pipeline run in your browser; audio is never uploaded.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}
