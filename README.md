@@ -20,14 +20,14 @@ Record a meeting in the browser or drop in an audio or video file. Local Meeting
 | --- | --- |
 | Input | Microphone (`MediaRecorder`), drag-and-drop or file picker; anything the browser can decode (MP3, M4A, WAV, OGG, WebM, MP4…) |
 | Decode | `decodeAudioData`, then an `OfflineAudioContext` resamples to 16 kHz mono Float32 |
-| Transcribe | Whisper via [`@huggingface/transformers`](https://github.com/huggingface/transformers.js) in a Web Worker. WebGPU when available, otherwise WebAssembly. Choose **Tiny** (fast, about 40 MB) or **Base** (more accurate, about 80 MB; larger on WebGPU). English models (`onnx-community/whisper-*.en`) |
+| Transcribe | Whisper via [`@huggingface/transformers`](https://github.com/huggingface/transformers.js) in a Web Worker. WebGPU when available, otherwise WebAssembly. Choose **Fast** (Whisper Tiny, about 40 MB) or **Better** (Whisper Base, about 80 MB; larger on WebGPU) under **More options**. English models (`onnx-community/whisper-*.en`) |
 | Long audio | Split into 30-second windows that overlap by 5 seconds on each side. Only the middle of each window is kept, so words cut at an edge come from the neighbouring window. Real download and per-window progress |
 | Summary | TextRank: sentence similarity graph + weighted PageRank, top sentences returned in their original order. Filler and questions are skipped |
 | Action items | Rules for commitments (“I’ll…”, “we will…”, “Priya will…”), requests (“Sam, can you…”), obligations (“need to…”), markers (“action item”, “todo”) and dated tasks. Owner: the `Name:` speaker, the person addressed, “Speaker” for an unlabelled “I”, or “Team” for “we/let’s”. Due phrase: today, tomorrow, weekdays, “by March 3rd”, “before the 15th”, “end of the week”, EOD… |
 | Decisions | “we decided”, “agreed”, “let’s go with”, “settled on”… |
 | Open questions | Sentences ending in `?`, minus requests and filler like “Does that make sense?” |
 | Keywords | Frequent content words and repeated two-word phrases |
-| Output | Editable transcript (click a timestamp to seek the audio; notes update as you type), notes panel with checkboxes, Markdown (copy or download), `.txt` and `.srt` |
+| Output | Editable transcript (click a timestamp to seek the audio; notes update as you type), notes and transcript tabs, action items with checkboxes, **Copy notes** (Markdown) and an **Export** menu (Markdown, `.txt`, `.srt`) |
 
 **Try a sample** loads a bundled transcript of a fictional meeting, so you can see the notes without downloading a model. You can also paste a transcript (`Name:` prefixes and `[m:ss]` timestamps are understood).
 
