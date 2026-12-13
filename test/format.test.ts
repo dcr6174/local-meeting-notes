@@ -80,3 +80,8 @@ describe('markdown export', () => {
     expect(fileName('***', 'srt')).toBe('meeting.srt');
   });
 });
+
+it('writes a positive millisecond interval for very short cues and bad starts', () => {
+  expect(toSRT([{ start: 1, end: 1.0002, text: 'Yes' }])).toContain('00:00:01,000 --> 00:00:01,001');
+  expect(toSRT([{ start: NaN, end: 2, text: 'Go' }])).toContain('00:00:00,000 --> 00:00:02,000');
+});
