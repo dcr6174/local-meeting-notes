@@ -4,7 +4,7 @@ const pad = (n: number, w = 2) => String(n).padStart(w, '0');
 
 /** SRT timestamp: 01:02:03,456 */
 export function srtTime(seconds: number): string {
-  const ms = Math.max(0, Math.round(seconds * 1000));
+  const ms = Number.isFinite(seconds) ? Math.max(0, Math.round(seconds * 1000)) : 0;
   const h = Math.floor(ms / 3_600_000);
   const m = Math.floor((ms % 3_600_000) / 60_000);
   const s = Math.floor((ms % 60_000) / 1000);
@@ -22,13 +22,15 @@ export function clock(seconds: number): string {
 
 /** Drops empty segments and makes every end time later than its start. */
 export function normalizeSegments(segments: Segment[]): Segment[] {
-  const segs = segments.filter((s) => s.text.trim()).map((s) => ({ ...s, text: s.text.trim() }));
+  const segs = segments.filter((s) => s.text.trim()).map((s) => ({ ...s, start: Number.isFinite(s.start) ? Math.max(0, s.start) : 0, text: s.text.trim() }));
   return segs.map((s, i) => {
     const next = segs[i + 1];
     // A missing end gets a reading-pace estimate, cut short by the next segment.
     const estimate = s.start + Math.max(1, s.text.split(/\s+/).length / 2.5);
     let end = Number.isFinite(s.end) && s.end > s.start ? s.end : estimate;
     if (next && end > next.start && next.start > s.start) end = next.start;
+    // Two distinct times can round to the same millisecond in SubRip.
+    if (Math.round(end * 1000) <= Math.round(s.start * 1000)) end = (Math.round(s.start * 1000) + 1) / 1000;
     return { ...s, end };
   });
 }

@@ -1,5 +1,9 @@
 # Local Meeting Notes
 
+Turn a recording or a pasted transcript into notes you can edit and export. Choose **Try a sample** to open the fictional Riverbend Bikes meeting without downloading a speech model. Choose **Export → Subtitles** to save an SRT file. The sample contains text only, so its timestamps have no audio to play.
+
+For development, use Node.js 22 and npm.
+
 **Transcript, summary and action items without uploading your audio.**
 
 Record a meeting in the browser or drop in an audio or video file. Local Meeting Notes transcribes it with Whisper on your own device, then pulls out a summary, decisions, action items (with owners and due dates) and open questions. Nothing is sent to a server, and there is no cloud LLM involved.
@@ -42,9 +46,9 @@ Record a meeting in the browser or drop in an audio or video file. Local Meeting
 ## Develop
 
 ```bash
-npm install
+npm ci
 npm run dev      # local server
-npm test         # 50 unit tests: notes pipeline, dates, SRT/Markdown, chunk planning
+npm test         # unit tests covering notes pipeline, dates, SRT/Markdown, chunk planning
 npm run build    # static site in dist/
 ```
 
