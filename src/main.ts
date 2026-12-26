@@ -418,8 +418,19 @@ async function createSession(init: Pick<Session, 'title' | 'segments' | 'source'
   refreshList();
 }
 
-function loadSample() {
-  createSession({ title: SAMPLE_TITLE, segments: sampleSegments(), source: 'sample' });
+async function loadSample() {
+  // Pressing "Try a sample" again should bring back the sample already in the list,
+  // not add another identical meeting every time it is pressed.
+  try {
+    const existing = (await listSessions()).find((s) => s.source === 'sample');
+    if (existing) {
+      await openSession(existing.id);
+      return;
+    }
+  } catch {
+    /* Storage unavailable: fall through and make one in memory. */
+  }
+  await createSession({ title: SAMPLE_TITLE, segments: sampleSegments(), source: 'sample' });
 }
 
 let saveTimer = 0;
